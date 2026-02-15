@@ -8,7 +8,8 @@ interface TeamMember {
   id: number;
   name: string;
   role: string;
-  image: string;
+  initials: string;
+  color: string;
   linkedin: string;
   mail: string;
 }
@@ -22,7 +23,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: 1,
     name: "Prof. Dr. Max Mustermann",
     role: "Geschäftsführer",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=774&auto=format&fit=crop",
+    initials: "MM",
+    color: "#b50063",
     linkedin: "#",
     mail: "mailto:kontakt@strategion.de",
   },
@@ -30,7 +32,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: 2,
     name: "Dr. Anna Schmidt",
     role: "Head of AI Strategy",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=776&auto=format&fit=crop",
+    initials: "AS",
+    color: "#634F79",
     linkedin: "#",
     mail: "mailto:kontakt@strategion.de",
   },
@@ -38,7 +41,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: 3,
     name: "Thomas Weber",
     role: "Head of Consulting",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=770&auto=format&fit=crop",
+    initials: "TW",
+    color: "#bc9e78",
     linkedin: "#",
     mail: "mailto:kontakt@strategion.de",
   },
@@ -46,7 +50,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: 4,
     name: "Lisa Berger",
     role: "Lead Digital Excellence",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=761&auto=format&fit=crop",
+    initials: "LB",
+    color: "#9D325F",
     linkedin: "#",
     mail: "mailto:kontakt@strategion.de",
   },
@@ -54,7 +59,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: 5,
     name: "Dr. Markus Kern",
     role: "Lead Smart Enterprise",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=774&auto=format&fit=crop",
+    initials: "MK",
+    color: "#4a6741",
     linkedin: "#",
     mail: "mailto:kontakt@strategion.de",
   },
@@ -248,14 +254,21 @@ function CarouselCard({
             ease: CAROUSEL_CONFIG.easing,
           }}
         >
-          <img
-            src={member.image}
-            alt={member.name}
-            className="w-full h-full object-cover rounded-lg"
-          />
+          {/* Initials Placeholder */}
+          <div
+            className="flex h-full w-full items-center justify-center rounded-lg"
+            style={{ backgroundColor: `${member.color}15` }}
+          >
+            <span
+              className="select-none text-6xl font-bold sm:text-7xl md:text-8xl"
+              style={{ color: `${member.color}30` }}
+            >
+              {member.initials}
+            </span>
+          </div>
 
           {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-linear-to-t from-white/80 via-white/30 to-transparent rounded-lg" />
+          <div className="absolute inset-0 rounded-lg bg-gradient-to-t from-white/90 via-white/20 to-transparent" />
 
           {/* Content Overlay */}
           <CardContent member={member} isActive={isActive} isNext={isNext} />

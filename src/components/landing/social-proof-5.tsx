@@ -12,7 +12,7 @@ export function SocialProof5() {
         "Strategion hat uns geholfen, KI nicht nur als Werkzeug, sondern als strategischen Vorteil zu nutzen. Die Zusammenarbeit war professionell und zielgerichtet.",
       name: "Thomas Müller",
       title: "CTO @ Stotax",
-      avatar: "https://images.unsplash.com/photo-1600481453173-55f6a844a4ea?q=80&w=750&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      initials: "TM",
       color: "#b50063",
     },
     {
@@ -20,7 +20,7 @@ export function SocialProof5() {
         "Durch die KI-Strategie von Strategion konnten wir unsere Prozesse um 40% effizienter gestalten. Ein echter Gamechanger für unser Unternehmen.",
       name: "Sarah Weber",
       title: "Geschäftsführerin @ Natus",
-      avatar: "https://images.unsplash.com/photo-1530466015235-1d47696ea847?q=80&w=1674&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      initials: "SW",
       color: "#bc9e78",
     },
     {
@@ -28,7 +28,7 @@ export function SocialProof5() {
         "Von der Analyse bis zur Implementierung — Strategion hat unser Team befähigt, KI eigenständig und verantwortungsvoll einzusetzen.",
       name: "Markus Schreiber",
       title: "Head of Innovation @ LivEye",
-      avatar: "https://images.unsplash.com/photo-1705408115324-6bd2cbfa4d93?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      initials: "MS",
       color: "#d4a8c0",
     },
     {
@@ -36,7 +36,7 @@ export function SocialProof5() {
         "Die ganzheitliche Herangehensweise von Strategion hat uns überzeugt. Wir sind jetzt bestens aufgestellt für die digitale Zukunft.",
       name: "Julia Hartmann",
       title: "Vorstand @ Köster",
-      avatar: "https://images.unsplash.com/photo-1564172556663-2bef9580fc44?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      initials: "JH",
       color: "#c9b496",
     },
   ];
@@ -92,14 +92,22 @@ export function SocialProof5() {
                   className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full transition-colors duration-500 sm:h-16 sm:w-16 lg:h-20 lg:w-20"
                   style={{
                     backgroundColor:
-                      activeIndex === index ? testimonial.color : undefined,
+                      activeIndex === index
+                        ? `${testimonial.color}20`
+                        : "#e5e5e5",
                   }}
                 >
-                  <img
-                    src={testimonial.avatar}
-                    alt={testimonial.name}
-                    className="h-8 w-8 rounded-full object-cover sm:h-12 sm:w-12 lg:h-16 lg:w-16 grayscale"
-                  />
+                  <span
+                    className="select-none text-sm font-semibold sm:text-base lg:text-lg"
+                    style={{
+                      color:
+                        activeIndex === index
+                          ? testimonial.color
+                          : "#a3a3a3",
+                    }}
+                  >
+                    {testimonial.initials}
+                  </span>
                 </div>
 
                 {/* Circular Progress */}
@@ -172,11 +180,9 @@ export function SocialProof5() {
               transition={{ duration: 0.4, delay: index * 0.1 }}
               className="flex items-center"
             >
-              <img
-                src={company.logo}
-                alt={`${company.name} logo`}
-                className="h-8 w-auto object-contain brightness-0 opacity-50 transition-all duration-300 hover:opacity-100 sm:h-10"
-              />
+              <span className="text-lg font-semibold tracking-tight text-neutral-300 transition-colors duration-300 hover:text-neutral-500 sm:text-xl md:text-2xl">
+                {company.name}
+              </span>
             </motion.div>
           ))}
         </div>
