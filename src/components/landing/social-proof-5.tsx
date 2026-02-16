@@ -10,33 +10,33 @@ export function SocialProof5() {
     {
       quote:
         "Strategion hat uns geholfen, KI nicht nur als Werkzeug, sondern als strategischen Vorteil zu nutzen. Die Zusammenarbeit war professionell und zielgerichtet.",
-      name: "Thomas Müller",
+      name: "Vorname Nachname",
       title: "CTO @ Stotax",
-      initials: "TM",
+      initials: "VN",
       color: "#b50063",
     },
     {
       quote:
         "Durch die KI-Strategie von Strategion konnten wir unsere Prozesse um 40% effizienter gestalten. Ein echter Gamechanger für unser Unternehmen.",
-      name: "Sarah Weber",
+      name: "Vorname Nachname",
       title: "Geschäftsführerin @ Natus",
-      initials: "SW",
+      initials: "VN",
       color: "#bc9e78",
     },
     {
       quote:
         "Von der Analyse bis zur Implementierung — Strategion hat unser Team befähigt, KI eigenständig und verantwortungsvoll einzusetzen.",
-      name: "Markus Schreiber",
+      name: "Vorname Nachname",
       title: "Head of Innovation @ LivEye",
-      initials: "MS",
+      initials: "VN",
       color: "#d4a8c0",
     },
     {
       quote:
         "Die ganzheitliche Herangehensweise von Strategion hat uns überzeugt. Wir sind jetzt bestens aufgestellt für die digitale Zukunft.",
-      name: "Julia Hartmann",
+      name: "Vorname Nachname",
       title: "Vorstand @ Köster",
-      initials: "JH",
+      initials: "VN",
       color: "#c9b496",
     },
   ];
